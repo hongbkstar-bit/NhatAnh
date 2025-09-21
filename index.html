@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nguyen Chau Nhat Anh - Architecture Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-white: #ffffff;
+      --pure-white: #fefefe;
+      --light-gray: #f8f9fa;
+      --medium-gray: #6c757d;
+      --dark-gray: #343a40;
+      --architectural-blue: #0066cc;
+      --accent-orange: #ff6b35;
+      --structural-teal: #00a8a8;
+      --construction-yellow: #ffd60a;
+      --shadow-light: rgba(0, 0, 0, 0.08);
+      --shadow-medium: rgba(0, 0, 0, 0.12);
+      --shadow-heavy: rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary-white);
+      color: var(--dark-gray);
+      font-size: 16px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Architectural Grid Background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 102, 204, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 204, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(0, 102, 204, 0.01) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(0, 102, 204, 0.01) 2px, transparent 2px);
+      background-size: 25px 25px, 25px 25px, 100px 100px, 100px 100px;
+      animation: architectural-grid 60s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes architectural-grid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(25px, 25px); }
+    }
+
+    /* Floating Architectural Elements */
+    .architectural-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .arch-element {
+      position: absolute;
+      opacity: 0.1;
+      border: 2px solid var(--architectural-blue);
+      animation: float-architectural 25s infinite ease-in-out;
+    }
+
+    .arch-element.blueprint-square {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      top: 15%;
+      left: 8%;
+      animation-delay: 0s;
+      background: linear-gradient(45deg, transparent 49%, var(--architectural-blue) 49%, var(--architectural-blue) 51%, transparent 51%);
+    }
+
+    .arch-element.structural-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      top: 60%;
+      right: 12%;
+      animation-delay: -8s;
+      background: radial-gradient(circle at center, transparent 60%, var(--structural-teal) 60%, var(--structural-teal) 65%, transparent 65%);
+    }
+
+    .arch-element.beam-rectangle {
+      width: 200px;
+      height: 15px;
+      bottom: 25%;
+      left: 15%;
+      animation-delay: -15s;
+      background: linear-gradient(90deg, var(--accent-orange), transparent, var(--accent-orange));
+    }
+
+    .arch-element.column-line {
+      width: 4px;
+      height: 150px;
+      top: 25%;
+      right: 25%;
+      animation-delay: -20s;
+      background: linear-gradient(180deg, var(--construction-yellow), transparent, var(--construction-yellow));
+    }
+
+    @keyframes float-architectural {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+      25% { transform: translate(-20px, -30px) rotate(5deg); opacity: 0.2; }
+      50% { transform: translate(-40px, -60px) rotate(10deg); opacity: 0.15; }
+      75% { transform: translate(-20px, -30px) rotate(5deg); opacity: 0.2; }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+      z-index: 1000;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 4px 30px var(--shadow-light);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--dark-gray);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--architectural-blue), var(--structural-teal));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: var(--dark-gray);
+      margin: 3px 0;
+      transition: 0.3s;
+      transform-origin: center;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 6rem 2rem 2rem;
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 999;
+      border-left: 1px solid rgba(0, 102, 204, 0.1);
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      font-weight: 300;
+      color: var(--medium-gray);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      display: block;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 102, 204, 0.1);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--architectural-blue);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--pure-white) 0%, var(--light-gray) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 100px,
+          rgba(0, 102, 204, 0.02) 100px,
+          rgba(0, 102, 204, 0.02) 102px
+        );
+      animation: diagonal-move 40s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes diagonal-move {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-100px, -100px) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 200;
+      font-size: clamp(3rem, 6vw, 5rem);
+      margin-bottom: 1rem;
+      color: var(--dark-gray);
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+
+    .hero-text .name-highlight {
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--architectural-blue), var(--structural-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--medium-gray);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--medium-gray);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    .architectural-diagram {
+      position: relative;
+      width: 300px;
+      height: 400px;
+      background: var(--pure-white);
+      border: 1px solid rgba(0, 102, 204, 0.1);
+      box-shadow: 0 20px 60px var(--shadow-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .diagram-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 102, 204, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 204, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes grid-pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    .diagram-elements {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+    }
+    .diagram-grid {
+  background-image: url('profile.png');
+  background-size: cover;     /* hoặc contain */
+  background-position: center;
+  border-radius: 8px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+    .structural-line {
+      position: absolute;
+      background: var(--architectural-blue);
+      opacity: 0.7;
+      animation: line-draw 3s ease-in-out infinite;
+    }
+
+    .line-1 { width: 100%; height: 2px; top: 0; left: 0; animation-delay: 0s; }
+    .line-2 { width: 2px; height: 100%; top: 0; right: 0; animation-delay: 0.5s; }
+    .line-3 { width: 100%; height: 2px; bottom: 0; left: 0; animation-delay: 1s; }
+    .line-4 { width: 2px; height: 100%; top: 0; left: 0; animation-delay: 1.5s; }
+
+    @keyframes line-draw {
+      0%, 100% { transform: scaleX(0.3); opacity: 0.3; }
+      50% { transform: scaleX(1); opacity: 0.8; }
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--architectural-blue);
+      color: white;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 0;
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--structural-teal);
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+
+    .cta-button:hover::before {
+      left: 0;
+    }
+
+    .cta-button:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-header {
+      max-width: 800px;
+      margin: 0 auto 0rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      position: relative;
+      background: linear-gradient(135deg, var(--architectural-blue), var(--structural-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: var(--architectural-blue);
+    }
+
+    .section-subtitle {
+      color: var(--medium-gray);
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.6;
+      letter-spacing: 0.5px;
+    }
+
+    /* Card Styles */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+/* ====== Portfolio card: background ảnh riêng ====== */
+.portfolio-card .card-content-wrapper {
+  /* Ảnh nền */
+  background-image: url('assets/portfolio-bg.jpg'); /* đổi đường dẫn nếu cần */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Đặt vị trí để dùng overlay */
+  position: relative;
+  isolation: isolate; /* đảm bảo overlay không “rò” ra ngoài */
+  color: #fff;        /* chữ mặc định chuyển trắng để dễ đọc */
+  min-height: 320px;  /* tùy chọn: cho phần nội dung cao tối thiểu */
+  border-radius: 8px; /* bo tròn đồng bộ */
+}
+
+/* Lớp phủ làm tối ảnh để chữ rõ hơn */
+.portfolio-card .card-content-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;                 /* top/right/bottom/left: 0 */
+  background: rgba(0,0,0,0.35); /* độ tối overlay */
+  z-index: 0;
+}
+
+/* Đảm bảo nội dung nằm trên overlay */
+.portfolio-card .card-content-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tối ưu màu chữ trong card này */
+.portfolio-card .card-title { color: #fff; }
+.portfolio-card .card-subtitle { color: rgba(255,255,255,0.9); }
+.portfolio-card .card-content { color: rgba(255,255,255,0.9); }
+
+/* (Tùy chọn) Nếu muốn bỏ nền trắng của khung card chỉ riêng portfolio */
+.portfolio-card {
+  background: transparent;           /* bỏ nền trắng của .professional-card */
+  border: 3px solid rgba(255,255,255,0.15); /* hoặc giữ border mảnh nhẹ */
+}
+/* Portfolio card có ảnh nền riêng */
+.portfolio-card .card-content-wrapper {
+  background-image: url('assets/art1.jpg'); /* <-- đổi tên file ảnh tại đây */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  border-radius: 8px;
+}
+
+    .professional-card {
+      background: var(--pure-white);
+      border: 3px solid rgba(0, 102, 204, 0.08);
+      padding: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 480px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+#activities .card-image {
+  height: 300px; /* chỉnh lại theo ý bạn, ví dụ 280px hoặc 320px */
+}
+    .card-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 102, 204, 0.1) 100%);
+      transition: all 0.3s ease;
+    }
+
+    .card-image:hover::before {
+      background: linear-gradient(180deg, rgba(0, 102, 204, 0.2) 0%, rgba(0, 168, 168, 0.3) 100%);
+    }
+
+    .card-content-wrapper {
+      padding: 3rem;
+    }
+
+    .professional-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--architectural-blue), var(--structural-teal));
+      transform: scaleX(0);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .professional-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .professional-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px var(--shadow-medium);
+    }
+
+    .card-header {
+      margin-bottom: 2rem;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: var(--dark-gray);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .card-subtitle {
+      font-size: 0.95rem;
+      color: var(--architectural-blue);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-content {
+      color: var(--medium-gray);
+      line-height: 1.7;
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 6rem;
+      align-items: start;
+      margin-top: 4rem;
+    }
+
+    .about-content p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--medium-gray);
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    .stats-panel {
+      background: var(--light-gray);
+      padding: 3rem;
+      border-left: 4px solid var(--architectural-blue);
+      display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 cột */
+  gap: 2rem 3rem; /* khoảng cách hàng (2rem), cột (3rem) */
+    }
+
+    .stat-item {
+      margin-bottom: 0;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 200;
+      color: var(--architectural-blue);
+      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--medium-gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+@media (max-width: 600px) {
+  .stats-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+    /* Portfolio Button */
+    .portfolio-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--accent-orange);
+      color: white;
+      text-decoration: none;
+      padding: 1.2rem 3rem;
+      border-radius: 0;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 3rem auto;
+      display: flex;
+      width: fit-content;
+    }
+
+    .portfolio-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--construction-yellow);
+      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+
+    .portfolio-button:hover::before {
+      left: 0;
+    }
+
+    .portfolio-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .contact-method {
+      text-align: center;
+      padding: 2.5rem;
+      background: var(--pure-white);
+      border: 1px solid rgba(0, 102, 204, 0.1);
+      transition: all 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .contact-method:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px var(--shadow-light);
+    }
+
+    .contact-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--dark-gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-info {
+      color: var(--medium-gray);
+      font-weight: 300;
+    }
+
+    .contact-info a {
+      color: var(--architectural-blue);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(0, 102, 204, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      color: var(--structural-teal);
+      border-bottom-color: var(--structural-teal);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+
+    .lightbox img {
+      max-width: 90vw;   /* không vượt quá 90% chiều rộng màn hình */
+  max-height: 90vh;  /* không vượt quá 90% chiều cao màn hình */
+  object-fit: contain; /* giữ nguyên tỉ lệ, không méo ảnh */
+  display: block;
+  margin: 0 auto;    /* căn giữa ảnh */
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Animation Classes */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        text-align: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        padding: 0 1rem;
+      }
+
+      .container {
+        padding: 0 1rem;
+      }
+
+      section {
+        padding: 6rem 0;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .card-content-wrapper {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .architectural-diagram {
+        width: 250px;
+        height: 300px;
+      }
+
+      .mobile-menu {
+        width: 100%;
+        right: -100%;
+      }
+    }
+    /* ===== Slider trong card ===== */
+.slider {
+  position: relative;
+  height: 300px; /* thấp hơn card-image bình thường */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+/* Nút prev/next */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 102, 204, 0.6);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+  z-index: 2;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 168, 168, 0.8);
+}
+
+.slider-btn.prev { left: 10px; }
+.slider-btn.next { right: 10px; }
+
+/* ===== Lightbox nút prev/next ===== */
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.lightbox-prev { left: -60px; }
+.lightbox-next { right: -60px; }
+@media (min-width: 1024px) {
+  #activities .card-grid {
+    grid-template-columns: repeat(2, 1fr); /* Luôn 2 cột ở màn hình PC */
+  }
+}
+
+@media (min-width: 1400px) {
+  #activities .card-grid {
+    grid-template-columns: repeat(3, 1fr); /* Rất rộng thì 3 cột */
+  }
+}
+
+@media (max-width: 768px) {
+  #activities .card-grid {
+    grid-template-columns: 1fr; /* Mobile xuống 1 cột */
+  }
+}
+.logo-icon img {
+  border-radius: 8px; /* bo tròn nhẹ các góc */
+}
+
+  </style>
+</head>
+<body>
+  <!-- Floating Architectural Elements -->
+  <div class="architectural-elements">
+    <div class="arch-element blueprint-square"></div>
+    <div class="arch-element structural-circle"></div>
+    <div class="arch-element beam-rectangle"></div>
+    <div class="arch-element column-line"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+    <img src="sra.png" alt="NCNA logo" width="40" height="40" loading="lazy" />
+  </div>
+  <div class="brand">NGUYEN CHAU NHAT ANH</div>
+      </a>
+      
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Personal Statement</a></li>
+      <li><a href="#awards">Awards & Honors</a></li>
+      <li><a href="#projects">Personal Project</a></li>
+      <li><a href="#activities">Leadership & Community</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Connect</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1><span class="name-highlight">Nguyen Chau</span><br>Nhat Anh</h1>
+        <p class="hero-subtitle">Architecture · Spatial Design · Innovation</p>
+        <p class="hero-description">
+          Aiming to craft architectural solutions that seamlessly blend functionality with artistic expression, 
+          fostering environments where creativity and community thrive through thoughtful spatial design.
+        </p>
+        <a class="cta-button" href="#about">
+          Explore Portfolio
+        </a>
+      </div>
+      <div class="architectural-diagram">
+        <div class="diagram-grid"></div>
+        <div class="diagram-elements">
+          <div class="structural-line line-1"></div>
+          <div class="structural-line line-2"></div>
+          <div class="structural-line line-3"></div>
+          <div class="structural-line line-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Personal Statement</h2>
+        <p class="section-subtitle">
+          A student passionate about architecture is dedicated to exploring the intersection of design theory, 
+          spatial experience, and cultural expression through innovative approaches.
+        </p>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-content fade-in-up">
+          <p>
+            As a Grade 11 student at Nhan Chinh High School, I approach architecture as both an art and science, 
+            believing that exceptional spaces emerge from the synthesis of technical precision and creative vision.
+          </p>
+          <p>
+            My academic foundation (GPA 9.3, SAT 1450+, IELTS 7.0) supports my commitment to architectural excellence. 
+            I focus on understanding how structure, light, and spatial flow influence human behavior and foster 
+            meaningful connections within communities.
+          </p>
+          <p>
+            My design philosophy centers on creating environments that tell stories, evoke emotions, and bring 
+            people together-architecture that serves not just functional needs but also cultural and social purposes.
+          </p>
+        </div>
+        
+        <div class="stats-panel slide-in-left">
+          <div class="stat-item">
+            <div class="stat-number">9.3</div>
+            <div class="stat-label">Current GPA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">1450+</div>
+            <div class="stat-label">SAT Score</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">7.0</div>
+            <div class="stat-label">IELTS Score</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2025</div>
+            <div class="stat-label">Gold Medal Winner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards Section -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Awards & Honors</h2>
+        <p class="section-subtitle">
+          Recognizing achievements on the international stage
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="professional-card fade-in-up">
+         <div class="card-image" 
+     style="background-image: url('assets/LibraryGoldmedal.png')"
+     onclick="openLightbox('assets/LibraryGoldmedal.png')">
+</div>
+          <div class="card-content-wrapper">
+            <div class="card-header">
+              <h3 class="card-title">Gold Medal Achievement</h3>
+<p class="card-subtitle">AIGC 2025, Singapore</p>
+</div>
+<div class="card-content">
+  <p>
+    Awarded the <strong>Gold Medal</strong> at the <strong>Advanced Innovation Global Competition 2025</strong> for a project that 
+    explored Vietnamese students' reading behaviors and proposed an innovative library concept. 
+    The design integrated principles of modern architecture, creative spatial design, and 
+    human-centered innovation to create a vibrant learning environment that fosters curiosity, 
+    collaboration, and cultural engagement.
+  </p>
+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Personal Project</h2>
+        <p class="section-subtitle">
+          Ongoing research and creative projects exploring architectural innovation
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="professional-card fade-in-up">
+          <div class="card-content-wrapper">
+            <div class="card-header">
+              <h3 class="card-title">Independent Research Project</h3>
+              <p class="card-subtitle">Expected Completion: June 2025</p>
+            </div>
+            <div class="card-content">
+              <p>
+                A comprehensive research-driven creative project exploring the intersection of architectural design, 
+                public space optimization, and visual storytelling. This independent work represents personal 
+                exploration of how architecture can serve as a medium for cultural expression and community building.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Section -->
+<section id="activities">
+  <div class="container">
+    <div class="section-header fade-in-up">
+      <h2 class="section-title">Leadership & Community</h2>
+      <p class="section-subtitle">
+        Cultural learning experiences and community engagement initiatives
+      </p>
+    </div>
+
+    <!-- Gom 3 card vào chung card-grid -->
+    <div class="card-grid">
+      <div class="professional-card fade-in-up">
+        <div class="card-image slider">
+  <div class="slider-wrapper">
+    <div class="slide active" style="background-image: url('20250816_084447.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('IMG_1112.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('z6985131423090_fe846216f8749bb110548ca05dc6a2ad.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('IMG_1091.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('8f2c5f0f3230ba6ee321.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('IMG_6079.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('IMG_1140.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('IMG_1191.jpg')" onclick="openLightboxFromSlider(this)"></div>
+  </div>
+  <button class="slider-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
+  <button class="slider-btn next" onclick="moveSlide(this, 1)">&#10095;</button>
+</div>
+  <div class="card-content-wrapper">
+    <div class="card-header">
+      <h3 class="card-title">Community Health Outreach</h3>
+      <p class="card-subtitle">Lao Cai · August 18, 2025</p>
+    </div>
+    <div class="card-content">
+      <p>
+        Volunteered in Lao Cai by providing free medical check-ups and distributing essential medicine 
+  to local residents. This meaningful initiative supported community health while fostering 
+  compassion, teamwork, and social responsibility.
+      </p>
+    </div>
+  </div>
+</div>
+
+      <div class="professional-card fade-in-up">
+        <div class="card-image slider">
+  <div class="slider-wrapper">
+    <div class="slide active" style="background-image: url('anh6.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('1.png')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('SOS/z6904345792775_32ba76075bf575739e2d930454039c08.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('SOS/z6904343923739_ab1653635b905fdb5700dd9a6cf0ef30.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('z6985131409326_75fbb9ef8c6c3c6bb4f0f6c66b9bfab1.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('z6985131410469_3413b8192bd6dc6e4be1bd956d3078f8.jpg')" onclick="openLightboxFromSlider(this)"></div>
+    <div class="slide" style="background-image: url('z6870753947714_e404bcb94520b0c253757d57ffa484fb.jpg')" onclick="openLightboxFromSlider(this)"></div>
+  </div>
+  <button class="slider-btn prev" onclick="moveSlide(this, -1)">&#10094;</button>
+  <button class="slider-btn next" onclick="moveSlide(this, 1)">&#10095;</button>
+</div>
+        <div class="card-content-wrapper">
+          <div class="card-header">
+            <h3 class="card-title">Leadership in Volunteering</h3>
+            <p class="card-subtitle">SOS Children's Village · August 3, 2025</p>
+          </div>
+          <div class="card-content">
+            <p>
+              Took initiative as a student leader to coordinate a volunteering day at SOS Children's Village 
+              (Hanoi). Led the organization of a communal lunch for eight families, managed traditional games 
+              to welcome the new school year, and guided peers in offering direct support to children. 
+              This experience strengthened leadership, teamwork, and community engagement skills.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="professional-card fade-in-up">
+        <div class="card-image" 
+             style="background-image: url('assets/HoangThanhTL.jpg')"
+             onclick="openLightbox('assets/HoangThanhTL.jpg')">
+        </div>
+        <div class="card-content-wrapper">
+          <div class="card-header">
+            <h3 class="card-title">Cultural Heritage Study</h3>
+            <p class="card-subtitle">Imperial Citadel of Thăng Long, 2024</p>
+          </div>
+          <div class="card-content">
+            <p>
+              Immersive exploration of traditional Vietnamese architectural principles and heritage preservation 
+              techniques at the UNESCO World Heritage Site. This experience deepened understanding of how 
+              historical architecture continues to influence contemporary design approaches.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="professional-card fade-in-up">
+        <div class="card-image" 
+             style="background-image: url('assets/SOSVillage.jpg')"
+             onclick="openLightbox('assets/SOSVillage.jpg')">
+        </div>
+        <div class="card-content-wrapper">
+          <div class="card-header">
+            <h3 class="card-title">Community Engagement</h3>
+            <p class="card-subtitle">SOS Children's Village, 2024</p>
+          </div>
+          <div class="card-content">
+            <p>
+              Active participation in community support programs, developing understanding of social responsibility 
+              and the critical role architecture plays in creating supportive environments for vulnerable communities. 
+              Reinforced commitment to inclusive design principles.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Portfolio</h2>
+        <p class="section-subtitle">
+          Comprehensive collection of architectural projects, research, and creative explorations
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="professional-card fade-in-up portfolio-card">
+        <div class="card-content-wrapper">
+          <div class="card-header">
+            <h3 class="card-title">My Artistic Portfolio</h3>
+            <p class="card-subtitle">Academic & Creative Works Collection</p>
+          </div>
+          <div class="card-content">
+              <p>
+                Drawing has been with me from my earliest doodles to the studies and explorations of my artistic journey. Each page reflects how I have grown alongside my passion and creativity.
+              </p>
+              <a href="https://drive.google.com/file/d/1goGn8gvdJKCG5C4TyXBISpU-dHcYpCPv/view?usp=sharing" 
+                 target="_blank" rel="noopener" class="portfolio-button">
+                View Full Portfolio
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header fade-in-up">
+        <h2 class="section-title">Connect</h2>
+        <p class="section-subtitle">
+          Let's build meaningful connections together
+        </p>
+      </div>
+
+      <div class="contact-grid fade-in-up">
+        <div class="contact-method">
+          <h3 class="contact-title">Email</h3>
+          <div class="contact-info">
+            <a href="mailto:yourname@example.com">nhatanhnshn@gmail.com</a>
+          </div>
+        </div>
+        
+        <div class="contact-method">
+          <h3 class="contact-title">Phone</h3>
+          <div class="contact-info">
+            <span>+84 988 822 601</span>
+          </div>
+        </div>
+        
+        <div class="contact-method">
+          <h3 class="contact-title">Social on facebook</h3>
+          <div class="contact-info">
+            <a href="https://www.facebook.com/share/19z47yyWhL/" target="_blank" rel="noopener">Nhat Anh Nguyen Chau</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img id="lightbox-img" src="" alt="Portfolio Image">
+
+  <button class="lightbox-prev" onclick="changeLightboxImage(-1)">&#10094;</button>
+  <button class="lightbox-next" onclick="changeLightboxImage(1)">&#10095;</button>
+</div>
+  </div>
+
+  <script>
+    // Navigation scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger menu functionality
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      }
+    });
+
+    // Lightbox functionality
+    // Ghi đè openLightbox gốc
+function openLightbox(imageSrc) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  lightboxImg.src = imageSrc;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Reset lại danh sách ảnh -> chỉ có 1 ảnh
+  currentSliderImages = [imageSrc];
+  currentLightboxIndex = 0;
+
+  // Ẩn hẳn prev/next
+  document.querySelector('.lightbox-prev').style.display = "none";
+  document.querySelector('.lightbox-next').style.display = "none";
+}
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close lightbox when clicking outside image
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeLightbox();
+      }
+    });
+
+    // Close lightbox with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe animation elements
+    document.querySelectorAll('.fade-in-up, .slide-in-left').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Parallax effect for architectural elements
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const architecturalElements = document.querySelectorAll('.arch-element');
+      
+      architecturalElements.forEach((element, index) => {
+        const speed = 0.3 + (index * 0.1);
+        const yPos = -(scrolled * speed);
+        element.style.transform = `translateY(${yPos}px)`;
+      });
+    });
+
+    // Dynamic architectural element creation
+    function createArchitecturalElement() {
+      const element = document.createElement('div');
+      element.className = 'arch-element';
+      
+      const shapes = [
+        { 
+          class: 'blueprint-square',
+          style: 'width: 60px; height: 60px; border: 2px solid var(--architectural-blue); border-radius: 4px; background: linear-gradient(45deg, transparent 49%, var(--architectural-blue) 49%, var(--architectural-blue) 51%, transparent 51%);'
+        },
+        { 
+          class: 'structural-circle',
+          style: 'width: 80px; height: 80px; border: 2px solid var(--structural-teal); border-radius: 50%; background: radial-gradient(circle at center, transparent 60%, var(--structural-teal) 60%, var(--structural-teal) 65%, transparent 65%);'
+        },
+        { 
+          class: 'beam-rectangle',
+          style: 'width: 120px; height: 8px; background: linear-gradient(90deg, var(--accent-orange), transparent, var(--accent-orange));'
+        }
+      ];
+      
+      const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+      element.className += ` ${randomShape.class}`;
+      element.style.cssText = randomShape.style;
+      
+      // Random positioning
+      element.style.left = Math.random() * 100 + '%';
+      element.style.top = Math.random() * 100 + '%';
+      element.style.animationDuration = (Math.random() * 20 + 15) + 's';
+      element.style.animationDelay = Math.random() * 10 + 's';
+      element.style.opacity = '0.05';
+      
+      document.querySelector('.architectural-elements').appendChild(element);
+      
+      // Remove after animation cycle
+      setTimeout(() => {
+        if (element.parentNode) {
+          element.remove();
+        }
+      }, 35000);
+    }
+
+    // Create new architectural elements periodically
+    setInterval(createArchitecturalElement, 8000);
+
+    // Hero parallax effect
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('mousemove', (e) => {
+      const { clientX, clientY } = e;
+      const { innerWidth, innerHeight } = window;
+      
+      const xPos = (clientX / innerWidth - 0.5) * 10;
+      const yPos = (clientY / innerHeight - 0.5) * 10;
+      
+      const diagram = document.querySelector('.architectural-diagram');
+      if (diagram) {
+        diagram.style.transform = `translate(${xPos}px, ${yPos}px)`;
+      }
+    });
+
+    hero.addEventListener('mouseleave', () => {
+      const diagram = document.querySelector('.architectural-diagram');
+      if (diagram) {
+        diagram.style.transform = 'translate(0, 0)';
+      }
+    });
+
+    // Enhanced grid animation based on scroll
+    window.addEventListener('scroll', () => {
+      const scrollPercent = window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight);
+      const gridElement = document.body;
+      
+      // Subtle grid animation changes based on scroll position
+      const gridSpeed = 60 + (scrollPercent * 40); // 60s to 100s
+      gridElement.style.setProperty('--grid-duration', gridSpeed + 's');
+    });
+
+    // Stagger animation delays for cards
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.professional-card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = (index * 0.2) + 's';
+      });
+      
+      const contactMethods = document.querySelectorAll('.contact-method');
+      contactMethods.forEach((method, index) => {
+        method.style.animationDelay = (index * 0.1) + 's';
+      });
+    });
+    // --- Slider logic ---
+function moveSlide(btn, direction) {
+  const slider = btn.closest('.slider');
+  const wrapper = slider.querySelector('.slider-wrapper');
+  const slides = wrapper.querySelectorAll('.slide');
+  if (slides.length <= 1) return; // Nếu chỉ 1 ảnh thì không làm gì
+
+  const activeIndex = [...slides].findIndex(slide => slide.classList.contains('active'));
+  let newIndex = activeIndex + direction;
+  if (newIndex < 0) newIndex = slides.length - 1;
+  if (newIndex >= slides.length) newIndex = 0;
+
+  slides[activeIndex].classList.remove('active');
+  slides[newIndex].classList.add('active');
+
+  wrapper.style.transform = `translateX(-${newIndex * 100}%)`;
+
+  // Cập nhật lightbox
+  currentSliderImages = [...slides].map(s => s.style.backgroundImage.slice(5, -2));
+  currentLightboxIndex = newIndex;
+}
+
+// --- Lightbox multi-image ---
+let currentSliderImages = [];
+let currentLightboxIndex = 0;
+
+function openLightboxFromSlider(el) {
+  const slider = el.closest('.slider');
+  const slides = slider.querySelectorAll('.slide');
+
+  currentSliderImages = [...slides].map(s => s.style.backgroundImage.slice(5, -2));
+  currentLightboxIndex = [...slides].indexOf(el);
+
+  openLightbox(currentSliderImages[currentLightboxIndex]);
+
+  // Hiện/ẩn nút next/back trong lightbox
+  document.querySelector('.lightbox-prev').style.display = currentSliderImages.length > 1 ? 'block' : 'none';
+  document.querySelector('.lightbox-next').style.display = currentSliderImages.length > 1 ? 'block' : 'none';
+}
+
+// Ghi đè openLightbox gốc
+function openLightbox(imageSrc) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  lightboxImg.src = imageSrc;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+function changeLightboxImage(step) {
+  if (!currentSliderImages.length || currentSliderImages.length === 1) return; 
+  // nếu chỉ có 1 ảnh thì không làm gì
+
+  currentLightboxIndex += step;
+  if (currentLightboxIndex < 0) currentLightboxIndex = currentSliderImages.length - 1;
+  if (currentLightboxIndex >= currentSliderImages.length) currentLightboxIndex = 0;
+
+  document.getElementById('lightbox-img').src = currentSliderImages[currentLightboxIndex];
+}
+
+// Dùng phím trái/phải
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lightbox').classList.contains('active')) {
+    if (currentSliderImages.length > 1) {
+      if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+      if (e.key === 'ArrowRight') changeLightboxImage(1);
+    }
+  }
+});
+
+// --- Ẩn nút prev/next nếu slider chỉ có 1 ảnh ---
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".slider").forEach(slider => {
+    const slides = slider.querySelectorAll(".slide");
+    const prevBtn = slider.querySelector(".slider-btn.prev");
+    const nextBtn = slider.querySelector(".slider-btn.next");
+
+    if (slides.length <= 1) {
+      if (prevBtn) prevBtn.style.display = "none";
+      if (nextBtn) nextBtn.style.display = "none";
+    }
+  });
+});
+  </script>
+</body>
+</html>
